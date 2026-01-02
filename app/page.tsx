@@ -14,6 +14,7 @@ import ReactFlow, {
   MarkerType,
   ReactFlowProvider,
   useReactFlow,
+  getNodesBounds,
 } from 'reactflow'
 import { toPng } from 'html-to-image'
 import 'reactflow/dist/style.css'
@@ -272,7 +273,7 @@ function StackDiagramInner() {
   const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes)
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges)
   const reactFlowWrapper = useRef<HTMLDivElement>(null)
-  const { getViewport, getNodesBounds } = useReactFlow()
+  const { getViewport, getNodes } = useReactFlow()
 
   const onConnect = useCallback(
     (params: Connection) => setEdges((eds) => addEdge(params, eds)),
@@ -393,8 +394,6 @@ function StackDiagramInner() {
             color="#1a1a1a" 
             gap={30} 
             size={2}
-            lineWidth={1}
-            variant="dots"
           />
           <Controls
             style={{
